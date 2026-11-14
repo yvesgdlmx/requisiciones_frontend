@@ -12,6 +12,7 @@ export const TodasRequisicionesProvider = ({ children }) => {
   // Opciones para la búsqueda
   const opciones = [
     { value: "folio", label: "Folio" },
+    { value: "numeroOrdenCompra", label: "Número de orden de compra" },
     { value: "fecha", label: "Fecha" },
     { value: "solicitante", label: "Solicitante" },
     { value: "comprador", label: "Comprador" },

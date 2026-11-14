@@ -162,6 +162,9 @@ const TablaRequisiciones = ({
           <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wide text-[#64748B]">
             <tr>
               <th className="px-6 py-4 text-left font-semibold">Folio</th>
+              {mostrarColumnasAdmin && (
+                <th className="px-6 py-4 text-left font-semibold">Orden de compra</th>
+              )}
               <th className="px-6 py-4 text-left font-semibold">Fecha</th>
               <th className="px-6 py-4 text-left font-semibold">Solicitante</th>
               <th className="px-6 py-4 text-left font-semibold">Área</th>
@@ -207,6 +210,14 @@ const TablaRequisiciones = ({
                     </div>
                   </div>
                 </td>
+
+                {mostrarColumnasAdmin && (
+                  <td className="px-6 py-5">
+                    {item.numeroOrdenCompra?.toString().trim() || (
+                      <span className="italic text-[#64748B]">Sin orden de compra</span>
+                    )}
+                  </td>
+                )}
 
                 <td className="px-6 py-5">
                   <p className="font-medium text-[#334155]">{formatDate(item.fechaOriginal)}</p>
@@ -258,8 +269,8 @@ const TablaRequisiciones = ({
                   className="px-6 py-12 text-center text-[#64748B]"
                   colSpan={
                     mostrarAcciones
-                      ? mostrarColumnasAdmin ? 10 : 8
-                      : mostrarColumnasAdmin ? 9 : 7
+                      ? mostrarColumnasAdmin ? 11 : 8
+                      : mostrarColumnasAdmin ? 10 : 7
                   }
                 >
                   No se encontraron registros.

@@ -39,7 +39,7 @@ const ResumenRequisiciones = ({
             <button
               type="button"
               key={item.status}
-              className={`group relative bg-white px-4 py-4 text-left transition hover:bg-[#F8FAFC] ${
+              className={`group relative bg-white px-4 py-4 text-left transition hover:bg-[#F8FAFC] ${isTotal ? "col-span-2" : ""} ${
                 isActivo ? "shadow-inner ring-2 ring-inset ring-[#2563EB]" : ""
               }`}
               onClick={() => onClickStatus && onClickStatus(isTotal ? item.status : statusKey)}

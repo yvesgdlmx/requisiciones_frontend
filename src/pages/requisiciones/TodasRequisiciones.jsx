@@ -131,7 +131,7 @@ const TodasRequisiciones = () => {
           />
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="w-full lg:w-56">
+            <div className="w-full lg:w-72">
               <Select
                 options={opciones}
                 value={opcionSeleccionada}
@@ -155,6 +155,7 @@ const TodasRequisiciones = () => {
 
         <div className="hidden md:block">
           <TablaRequisiciones
+            key={`${opcionSeleccionada.value}:${busqueda}:${filtroStatus}`}
             data={datosFiltradosConStatus}
             itemsPorPagina={itemsPorPagina}
             mostrarAcciones={false}
@@ -166,11 +167,13 @@ const TodasRequisiciones = () => {
 
         <div className="block bg-[#F8FAFC] p-4 md:hidden">
           <TablaRequisicionesMobile
+            key={`${opcionSeleccionada.value}:${busqueda}:${filtroStatus}`}
             data={datosFiltradosConStatus}
             itemsPorPagina={itemsPorPagina}
             mostrarAcciones={false}
             onRowClick={handleRowClick}
             mostrarNotificacion={true}
+            mostrarColumnasAdmin={true}
           />
         </div>
       </section>
