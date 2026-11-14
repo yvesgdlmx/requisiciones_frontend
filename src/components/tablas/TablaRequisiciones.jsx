@@ -163,7 +163,13 @@ const TablaRequisiciones = ({
             <tr>
               <th className="px-6 py-4 text-left font-semibold">Folio</th>
               {mostrarColumnasAdmin && (
-                <th className="px-6 py-4 text-left font-semibold">Orden de compra</th>
+                <th
+                  className="w-px px-3 py-4 text-left font-semibold"
+                  title="Número de orden de compra"
+                  aria-label="Número de orden de compra"
+                >
+                  OC
+                </th>
               )}
               <th className="px-6 py-4 text-left font-semibold">Fecha</th>
               <th className="px-6 py-4 text-left font-semibold">Solicitante</th>
@@ -190,9 +196,6 @@ const TablaRequisiciones = ({
               >
                 <td className="px-6 py-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DBEAFE] text-[#2563EB]">
-                      <FiFileText className="h-5 w-5" />
-                    </div>
                     <div className="flex items-center gap-2">
                       {mostrarNotificacion &&
                         esRequisicionInactiva(item.fechaCambioStatus, item.status) && (
@@ -212,10 +215,15 @@ const TablaRequisiciones = ({
                 </td>
 
                 {mostrarColumnasAdmin && (
-                  <td className="px-6 py-5">
-                    {item.numeroOrdenCompra?.toString().trim() || (
-                      <span className="italic text-[#64748B]">Sin orden de compra</span>
-                    )}
+                  <td className="w-px px-3 py-5">
+                    <span
+                      className={`block max-w-28 truncate ${
+                        item.numeroOrdenCompra?.toString().trim() ? "" : "italic text-[#64748B]"
+                      }`}
+                      title={item.numeroOrdenCompra?.toString().trim() || "Sin orden de compra"}
+                    >
+                      {item.numeroOrdenCompra?.toString().trim() || "Sin OC"}
+                    </span>
                   </td>
                 )}
 
