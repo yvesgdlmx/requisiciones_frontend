@@ -27,9 +27,11 @@ const Notificaciones = () => {
     busqueda,
     setBusqueda,
     deletingId,
+    eliminandoTodas,
     obtenerNotificaciones,
     marcarYIr,
     handleEliminarNotificacion,
+    handleEliminarTodasNotificaciones,
     obtenerIcono,
     obtenerColorStatus,
     formatearFecha,
@@ -109,14 +111,26 @@ const Notificaciones = () => {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={obtenerNotificaciones}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#64748B] shadow-sm transition hover:border-[#DBEAFE] hover:bg-[#DBEAFE]/45 hover:text-[#1E40AF]"
-          >
-            <FiRefreshCw className="h-4 w-4" />
-            Actualizar
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={obtenerNotificaciones}
+              disabled={cargando || eliminandoTodas || deletingId !== null}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#64748B] shadow-sm transition hover:border-[#DBEAFE] hover:bg-[#DBEAFE]/45 hover:text-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <FiRefreshCw className="h-4 w-4" />
+              Actualizar
+            </button>
+            <button
+              type="button"
+              onClick={handleEliminarTodasNotificaciones}
+              disabled={cargando || eliminandoTodas || deletingId !== null || notificaciones.length === 0}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-3 text-sm font-semibold text-red-700 shadow-sm transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <FiTrash2 className="h-4 w-4" />
+              {eliminandoTodas ? "Eliminando…" : "Eliminar todas"}
+            </button>
+          </div>
         </div>
 
         {error && (
@@ -223,7 +237,7 @@ const Notificaciones = () => {
                       e.stopPropagation();
                       handleEliminarNotificacion(n.id);
                     }}
-                    disabled={deletingId === n.id}
+                    disabled={eliminandoTodas || deletingId !== null}
                     className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
                       deletingId === n.id
                         ? "cursor-wait bg-red-50 text-red-300"

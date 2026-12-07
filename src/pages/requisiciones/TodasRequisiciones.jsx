@@ -162,6 +162,7 @@ const TodasRequisiciones = () => {
             onRowClick={handleRowClick}
             mostrarNotificacion={true}
             mostrarColumnasAdmin={true}
+            mostrarProveedor
           />
         </div>
 
@@ -174,6 +175,7 @@ const TodasRequisiciones = () => {
             onRowClick={handleRowClick}
             mostrarNotificacion={true}
             mostrarColumnasAdmin={true}
+            mostrarProveedor
           />
         </div>
       </section>

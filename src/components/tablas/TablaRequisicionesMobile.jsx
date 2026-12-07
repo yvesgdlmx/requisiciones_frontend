@@ -16,6 +16,7 @@ const TablaRequisicionesMobile = ({
   onEliminarClick,
   mostrarNotificacion = false,
   mostrarColumnasAdmin = false,
+  mostrarProveedor = false,
 }) => {
   const [pagina, setPagina] = useState(1);
   const [openActionsIndex, setOpenActionsIndex] = useState(null);
@@ -202,6 +203,15 @@ const TablaRequisicionesMobile = ({
                 <p className="text-sm font-semibold text-gray-600">Orden de compra:</p>
                 <span className="break-words text-sm text-gray-500">
                   {item.numeroOrdenCompra?.toString().trim() || "Sin orden de compra"}
+                </span>
+              </div>
+            )}
+
+            {mostrarProveedor && (
+              <div className="mb-4">
+                <p className="text-sm font-semibold text-gray-600">Proveedor</p>
+                <span className="break-words text-sm text-gray-500">
+                  {item.proveedor?.trim() || "Sin proveedor"}
                 </span>
               </div>
             )}

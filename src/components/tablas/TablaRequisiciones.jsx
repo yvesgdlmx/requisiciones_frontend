@@ -32,12 +32,13 @@ const formatTime = (fechaOriginal) => {
 const TablaRequisiciones = ({
   data,
   itemsPorPagina,
-  mostrarAcciones,
+  mostrarAcciones = false,
   onRowClick,
   onEditarClick,
   onEliminarClick,
   mostrarNotificacion = false,
   mostrarColumnasAdmin = false,
+  mostrarProveedor = false,
 }) => {
   const [pagina, setPagina] = useState(1);
   const totalPaginas = Math.max(1, Math.ceil(data.length / itemsPorPagina));
@@ -175,6 +176,9 @@ const TablaRequisiciones = ({
               <th className="px-6 py-4 text-left font-semibold">Solicitante</th>
               <th className="px-6 py-4 text-left font-semibold">Área</th>
               <th className="px-6 py-4 text-left font-semibold">Comprador</th>
+              {mostrarProveedor && (
+                <th className="px-6 py-4 text-left font-semibold">Proveedor</th>
+              )}
               <th className="px-6 py-4 text-left font-semibold">Prioridad</th>
               {mostrarColumnasAdmin && (
                 <>
@@ -237,6 +241,13 @@ const TablaRequisiciones = ({
                 <td className="px-6 py-5">
                   {item.comprador ? capitalizeWords(item.comprador) : "Esperando comprador"}
                 </td>
+                {mostrarProveedor && (
+                  <td className="px-6 py-5">
+                    {item.proveedor?.trim() || (
+                      <span className="italic text-[#64748B]">Sin proveedor</span>
+                    )}
+                  </td>
+                )}
                 <td className="px-6 py-5">{capitalizeWords(item.prioridad)}</td>
 
                 {mostrarColumnasAdmin && (
@@ -276,9 +287,7 @@ const TablaRequisiciones = ({
                 <td
                   className="px-6 py-12 text-center text-[#64748B]"
                   colSpan={
-                    mostrarAcciones
-                      ? mostrarColumnasAdmin ? 11 : 8
-                      : mostrarColumnasAdmin ? 10 : 7
+                    7 + (mostrarColumnasAdmin ? 3 : 0) + Number(mostrarProveedor) + Number(mostrarAcciones)
                   }
                 >
                   No se encontraron registros.

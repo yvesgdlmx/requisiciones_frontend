@@ -21,6 +21,7 @@ export const NotificacionesProvider = ({ children }) => {
   const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+  const [eliminandoTodas, setEliminandoTodas] = useState(false);
 
   const { auth } = useAuth();
   const navigate = useNavigate();
@@ -78,6 +79,8 @@ export const NotificacionesProvider = ({ children }) => {
   };
 
   const marcarYIr = async (notificacion) => {
+    if (eliminandoTodas) return;
+
     const { id: notificacionId, requisicionId, tipo } = notificacion;
     try {
       const token = localStorage.getItem("token");
@@ -148,6 +151,42 @@ export const NotificacionesProvider = ({ children }) => {
     }
   };
 
+  const handleEliminarTodasNotificaciones = async () => {
+    setEliminandoTodas(true);
+    try {
+      const result = await Swal.fire({
+        title: "¿Eliminar todas tus notificaciones?",
+        text: "Se eliminarán todas las notificaciones de tu cuenta, incluso las que no aparecen en la búsqueda ni en la página actual. Esta acción no se puede deshacer.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Eliminar todas",
+        cancelButtonText: "Cancelar",
+        reverseButtons: true,
+        focusCancel: true,
+      });
+
+      if (!result.isConfirmed) return;
+
+      const token = localStorage.getItem("token");
+      await clienteAxios.delete("/notificaciones", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      setNotificaciones([]);
+      setNotificacionesFiltradas([]);
+      setTotalNoLeidas(0);
+      setBusqueda("");
+      setError("");
+      await Swal.fire("Notificaciones eliminadas", "Se eliminó el historial de notificaciones.", "success");
+    } catch (err) {
+      console.error("Error eliminando todas las notificaciones:", err);
+      await obtenerNotificaciones();
+      await Swal.fire("Error", "No se pudo confirmar el borrado de las notificaciones.", "error");
+    } finally {
+      setEliminandoTodas(false);
+    }
+  };
+
   const obtenerIcono = (tipo) => {
     switch (tipo) {
       case "requisicion_creada":
@@ -206,9 +245,11 @@ export const NotificacionesProvider = ({ children }) => {
         busqueda,
         setBusqueda,
         deletingId,
+        eliminandoTodas,
         obtenerNotificaciones,
         marcarYIr,
         handleEliminarNotificacion,
+        handleEliminarTodasNotificaciones,
         obtenerIcono,
         obtenerColorStatus,
         formatearFecha,
