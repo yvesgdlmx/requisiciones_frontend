@@ -29,6 +29,31 @@ const formatTime = (fechaOriginal) => {
   return `${String(hours).padStart(2, "0")}:${minutes} ${ampm}`;
 };
 
+const encabezadoOrdenCompra = (
+  <th
+    className="w-px px-3 py-4 text-left font-semibold"
+    title="Número de orden de compra"
+    aria-label="Número de orden de compra"
+  >
+    OC
+  </th>
+);
+
+const celdaOrdenCompra = (item) => {
+  const numero = item.numeroOrdenCompra?.toString().trim();
+
+  return (
+    <td className="w-px px-3 py-5">
+      <span
+        className={`block max-w-28 truncate ${numero ? "" : "italic text-[#64748B]"}`}
+        title={numero || "Sin orden de compra"}
+      >
+        {numero || "Sin OC"}
+      </span>
+    </td>
+  );
+};
+
 const TablaRequisiciones = ({
   data,
   itemsPorPagina,
@@ -163,19 +188,12 @@ const TablaRequisiciones = ({
           <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs uppercase tracking-wide text-[#64748B]">
             <tr>
               <th className="px-6 py-4 text-left font-semibold">Folio</th>
-              {mostrarColumnasAdmin && (
-                <th
-                  className="w-px px-3 py-4 text-left font-semibold"
-                  title="Número de orden de compra"
-                  aria-label="Número de orden de compra"
-                >
-                  OC
-                </th>
-              )}
+              {mostrarColumnasAdmin && !mostrarProveedor && encabezadoOrdenCompra}
               <th className="px-6 py-4 text-left font-semibold">Fecha</th>
               <th className="px-6 py-4 text-left font-semibold">Solicitante</th>
               <th className="px-6 py-4 text-left font-semibold">Área</th>
               <th className="px-6 py-4 text-left font-semibold">Comprador</th>
+              {mostrarColumnasAdmin && mostrarProveedor && encabezadoOrdenCompra}
               {mostrarProveedor && (
                 <th className="px-6 py-4 text-left font-semibold">Proveedor</th>
               )}
@@ -218,18 +236,7 @@ const TablaRequisiciones = ({
                   </div>
                 </td>
 
-                {mostrarColumnasAdmin && (
-                  <td className="w-px px-3 py-5">
-                    <span
-                      className={`block max-w-28 truncate ${
-                        item.numeroOrdenCompra?.toString().trim() ? "" : "italic text-[#64748B]"
-                      }`}
-                      title={item.numeroOrdenCompra?.toString().trim() || "Sin orden de compra"}
-                    >
-                      {item.numeroOrdenCompra?.toString().trim() || "Sin OC"}
-                    </span>
-                  </td>
-                )}
+                {mostrarColumnasAdmin && !mostrarProveedor && celdaOrdenCompra(item)}
 
                 <td className="px-6 py-5">
                   <p className="font-medium text-[#334155]">{formatDate(item.fechaOriginal)}</p>
@@ -241,6 +248,7 @@ const TablaRequisiciones = ({
                 <td className="px-6 py-5">
                   {item.comprador ? capitalizeWords(item.comprador) : "Esperando comprador"}
                 </td>
+                {mostrarColumnasAdmin && mostrarProveedor && celdaOrdenCompra(item)}
                 {mostrarProveedor && (
                   <td className="px-6 py-5">
                     {item.proveedor?.trim() || (
